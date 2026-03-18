@@ -4,23 +4,14 @@ import { StacksMainnet } from '@stacks/network'
 import { 
   uintCV, 
   stringAsciiCV,
-  principalCV,
   PostConditionMode 
 } from '@stacks/transactions'
 
 // ============================================
 // CONFIGURATION - UPDATE THESE AFTER DEPLOYING
 // ============================================
-const WALLETCONNECT_PROJECT_ID = '99294a66fb85e17fb60238acc703f724'
-const DEPLOYER = 'SP_YOUR_ADDRESS_HERE' // ⚠️ Replace with your deployed address
+const DEPLOYER = (import.meta.env.VITE_DEPLOYER_ADDRESS || '').trim()
 const NETWORK = new StacksMainnet()
-
-// Contract addresses
-const CONTRACTS = {
-  clicker: `${DEPLOYER}.clicker`,
-  tipjar: `${DEPLOYER}.tipjar`,
-  quickpoll: `${DEPLOYER}.quickpoll`
-}
 
 // App metadata for wallet connection
 const appDetails = {
@@ -37,6 +28,8 @@ export default function App() {
   const [toasts, setToasts] = useState([])
   const [pollQuestion, setPollQuestion] = useState('')
   const [tipAmount, setTipAmount] = useState('0.001')
+  const normalizedTipAmount = Number.parseFloat((tipAmount || '').replace(',', '.').trim())
+  const tipAmountForDisplay = Number.isFinite(normalizedTipAmount) ? normalizedTipAmount : 0
 
   // Check existing connection on mount
   useEffect(() => {
@@ -106,6 +99,11 @@ export default function App() {
       return
     }
 
+    if (!DEPLOYER) {
+      showToast('Set VITE_DEPLOYER_ADDRESS before sending transactions', 'error')
+      return
+    }
+
     const loadingKey = `${contract}-${functionName}`
     setLoading(prev => ({ ...prev, [loadingKey]: true }))
 
@@ -170,12 +168,18 @@ export default function App() {
   }
 
   const handleCustomTip = () => {
-    const microStx = Math.floor(parseFloat(tipAmount) * 1000000)
+    const amountStx = Number.parseFloat((tipAmount || '').replace(',', '.').trim())
+    if (!Number.isFinite(amountStx) || amountStx <= 0) {
+      showToast('Enter a valid tip amount', 'error')
+      return
+    }
+
+    const microStx = Math.floor(amountStx * 1000000)
     if (microStx < 1) {
       showToast('Invalid tip amount', 'error')
       return
     }
-    callContract('tipjar', 'tip-jar', [uintCV(microStx)], `💎 Tip ${tipAmount} STX`, () => {
+    callContract('tipjar', 'tip-jar', [uintCV(microStx)], `💎 Tip ${amountStx.toFixed(3)} STX`, () => {
       setStats(prev => ({ ...prev, tips: prev.tips + 1 }))
     })
   }
@@ -188,11 +192,18 @@ export default function App() {
   }
 
   const handleCreatePoll = () => {
-    if (!pollQuestion.trim()) {
+    const question = pollQuestion.trim()
+    if (!question) {
       showToast('Enter a poll question!', 'error')
       return
     }
-    callContract('quickpoll', 'create-poll', [stringAsciiCV(pollQuestion.slice(0, 100))], '📋 Create Poll', () => {
+
+    if (!/^[\x20-\x7E]+$/.test(question)) {
+      showToast('Poll question must use ASCII characters only', 'error')
+      return
+    }
+
+    callContract('quickpoll', 'create-poll', [stringAsciiCV(question.slice(0, 100))], '📋 Create Poll', () => {
       setPollQuestion('')
     })
   }
@@ -356,7 +367,7 @@ export default function App() {
             >
               {isLoading('tipjar-tip-jar') ? <span className="spinner"></span> : '💎'}
               Custom Tip
-              <span className="cost">{(parseFloat(tipAmount) + 0.001).toFixed(3)} STX</span>
+              <span className="cost">{(tipAmountForDisplay + 0.001).toFixed(3)} STX</span>
             </button>
           </div>
         </div>

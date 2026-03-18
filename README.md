@@ -42,10 +42,12 @@ Create `frontend/.env`:
 
 ```dotenv
 VITE_WALLETCONNECT_PROJECT_ID=your_project_id_here
+VITE_DEPLOYER_ADDRESS=SP3FKNEZ86RG5RT7SZ5FBRGH85FZNG94ZH1MCGG6N
 VITE_DEBUG=true
 ```
 
 Get a project ID from [WalletConnect Cloud](https://cloud.walletconnect.com/).
+Set `VITE_DEPLOYER_ADDRESS` to the principal that deployed `clicker`, `tipjar`, and `quickpoll`.
 
 ### 3. Run Development Server
 
