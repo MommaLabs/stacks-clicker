@@ -96,13 +96,14 @@ export default function ClickerGame({ onTxSubmit }) {
           type="button"
           className="action-btn primary huge"
           onClick={handleManualClick}
+          onClick={handleClick}
           disabled={!isConnected || loading}
           title="Click to generate a transaction manually"
         >
           <span aria-hidden="true">{loading ? '⏳' : '👆'}</span> Click!
         </button>
 
-        <div className="multi-click-group">
+        <div className="multi-click-group" role="group" aria-label="Multi-Click Interventions">
           <input
             type="number"
             min="1"
