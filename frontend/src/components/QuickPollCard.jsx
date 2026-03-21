@@ -156,8 +156,8 @@ function QuickPollCard({ address, quickpoll }) {
         </div>
 
         <div className="poll-footer">
-          <div className="poll-timer">
-            <span className="timer-icon">⏳</span>
+          <div className="stat" aria-live="polite">
+          <span className="stat-label">Total Votes</span>
             <span className="timer-text">Ends in: {formatTime(timeLeft)}</span>
           </div>
           <button 
