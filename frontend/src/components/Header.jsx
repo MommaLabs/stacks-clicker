@@ -32,7 +32,7 @@ export default function Header({ theme, toggleTheme }) {
         </div>
         </div>
 
-        <div className="wallet-section">
+        <div className="wallet-section" role="group" aria-label="Wallet Connection Utilities">
           <select
             className="language-select"
             value={lang}
