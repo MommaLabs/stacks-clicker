@@ -24,6 +24,7 @@ export default function QuickActions({ address, onClearLog, onPingAll }) {
           className="secondary btn-sm"
           onClick={() => handleAction(onPingAll)}
           disabled={!address}
+          isLoading={!address}
         />
         <ActionButton
           label="Clear Log"
