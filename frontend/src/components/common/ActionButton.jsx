@@ -41,6 +41,7 @@ function ActionButton({
       onClick={onClick}
       disabled={disabled || isLoading}
       aria-busy={isLoading}
+      aria-live="assertive"
       title={label}
       whileHover={!disabled && !isLoading ? { 
         scale: 1.02, 
