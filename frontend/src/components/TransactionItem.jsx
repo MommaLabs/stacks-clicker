@@ -34,7 +34,8 @@ function TransactionItem({
         </button>
       </div>
       <motion.div
-        className={`tx-item ${tx.status}`}
+        className={`tx-card ${tx.tx_status}`}
+        tabIndex={0}
         drag="x"
         dragConstraints={{ left: -120, right: 0 }}
         dragElastic={0.1}
