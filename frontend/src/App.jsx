@@ -152,7 +152,7 @@ export default function App() {
   const MilestoneCelebration = React.lazy(() => import('./components/MilestoneCelebration'));
 
   return (
-    <div className="app-container" data-theme={theme} role="application" aria-roledescription="web application">
+    <div className="app-container" data-theme={theme} role="main" aria-label="Stacks Clicker Version 2 Application">
       <a
         href="#main-content"
         className="skip-link"
