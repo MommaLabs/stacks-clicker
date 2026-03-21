@@ -39,6 +39,7 @@ export default function ScrollToTop() {
           exit={{ opacity: 0, y: 20 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
           aria-label="Scroll to top"
         >
           ▲
