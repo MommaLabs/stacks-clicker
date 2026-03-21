@@ -42,6 +42,7 @@ function ActionButton({
       disabled={disabled || isLoading}
       aria-busy={isLoading}
       title={label}
+      tabIndex={0}
       whileHover={!disabled && !isLoading ? { 
         scale: 1.02, 
         translateY: -2,
