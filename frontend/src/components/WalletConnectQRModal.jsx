@@ -18,7 +18,7 @@ export default function WalletConnectQRModal({ uri, onClose }) {
   return (
     <div className="qr-modal-overlay" onClick={onClose} aria-hidden="true">
       <div className="qr-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
-        <div className="qr-modal-header">
+        <div className="qr-modal-header" role="group" aria-label="Modal Header Controls">
           <h3 id="qr-modal-title" aria-label="Connect Wallet Modal Header">Connect Wallet</h3>
           <button type="button" className="qr-modal-close" onClick={onClose} aria-label="Close URI Pairing Modal">
             ×
