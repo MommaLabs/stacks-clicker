@@ -9,7 +9,7 @@ export default function NetworkLogo() {
     <motion.div
       className="logo-glow"
       animate={{ rotate: [0, 5, -5, 0] }}
-      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      transition={{ duration: 4, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
       aria-hidden="true"
     >
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stacks Interactive Clicker Logo">
