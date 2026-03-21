@@ -147,10 +147,10 @@ export default function QuickPoll({ onTxSubmit }) {
         <span className="game-badge" title="Live decentralized community voting portal">Community Voting</span>
       </div>
 
-      <div className="game-stats">
-        <div className="stat">
+      <div className="game-stats" aria-label="Live Polling Statistics">
+        <div className="stat-row">
+          <span className="stat-label">Yes Votes</span>
           <span className="stat-value">{votes.yes}</span>
-          <span className="stat-label" aria-hidden="true">Yes Votes</span>
         </div>
         <div className="stat">
           <span className="stat-value">{votes.no}</span>
