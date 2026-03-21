@@ -53,13 +53,13 @@ export default function OnboardingTour() {
       <div className="tour-overlay-backdrop" onClick={dismiss} aria-hidden="true" role="presentation">
         <motion.div
           className="tour-card"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Application Onboarding Tour"
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           onClick={(e) => e.stopPropagation()}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Onboarding Tour"
         >
           <div className="tour-header">
             <div className="tour-step-dots">
