@@ -66,10 +66,12 @@ function ClickerCard({ address, clicker }) {
         <AnimatePresence>
           {combo > 1 && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.5, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 1.5, y: -20 }}
-              className="combo-badge"
+              key={combo}
+              initial={{ scale: 1.5, opacity: 0, y: -20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              className="floating-click-indicator"
               role="status"
               aria-label={`Combo ${combo}x active`}
             >
