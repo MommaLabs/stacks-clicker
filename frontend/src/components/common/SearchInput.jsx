@@ -26,6 +26,7 @@ function SearchInput({ value, onChange, onClear, placeholder = 'Search...', coun
           value={value}
           onChange={(e) => onChange(e.target.value)}
           aria-label="Transaction search input stream"
+          aria-autocomplete="list"
         />
         <AnimatePresence>
           {value && (
@@ -37,6 +38,7 @@ function SearchInput({ value, onChange, onClear, placeholder = 'Search...', coun
               className="search-clear"
               onClick={onClear}
               aria-label="Clear search"
+              aria-controls="global-transaction-search"
             >
               ✕
             </motion.button>
