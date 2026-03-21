@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="app-footer" role="contentinfo" aria-label="Global Application Footer">
       <div className="footer-content">
         <div className="footer-left">
-          <p>Built with <span role="img" aria-label="love">❤️</span> on Stacks</p>
+          <p>Built with <span role="img" aria-label="developer love and care">❤️</span> on Stacks</p>
           <span className="app-version" title="Current Interface Version">v{version}</span>
         </div>
         <div className="footer-links">
