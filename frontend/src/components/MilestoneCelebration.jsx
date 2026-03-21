@@ -19,6 +19,7 @@ export default function MilestoneCelebration({ celebration }) {
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.5 }}
+          transition={{ type: "spring", stiffness: 200, damping: 25 }}
         >
           <div className="milestone-text">{celebration}</div>
         </motion.div>
