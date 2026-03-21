@@ -17,7 +17,7 @@ function MainGrid({
   quickpoll
 }) {
   return (
-    <section className="interaction-section" aria-labelledby="interactions-title">
+    <section className="interaction-section" aria-labelledby="interactions-title" aria-live="polite">
       <h2 className="section-title" id="interactions-title" aria-label="Available Interactions Dashboard">Interactions</h2>
       <InteractionStreaks totalInteractions={stats.clicks + stats.tips + stats.votes} />
       <div className="cards-container" role="group" aria-label="Available Interaction Panels">
