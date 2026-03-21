@@ -104,6 +104,7 @@ export default function ClickerGame({ onTxSubmit }) {
 
         <div className="multi-click-group">
           <input
+            id="rapid-clicker-amount"
             type="number"
             min="1"
             max="100"
