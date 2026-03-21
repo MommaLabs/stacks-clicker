@@ -18,6 +18,7 @@ function SkeletonLoader({ width = '100%', height = '20px', borderRadius = '8px',
     <div
       className={`skeleton-wrapper ${className}`}
       role="status"
+      aria-live="polite"
       aria-label="Loading content..."
       style={{
         width,
