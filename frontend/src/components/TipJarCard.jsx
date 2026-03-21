@@ -151,6 +151,8 @@ function TipJarCard({ address, tipjar }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               className="tip-success-msg"
+              role="status"
+              aria-live="polite"
             >
               🎉 Thank you for your generous tip!
             </motion.div>
