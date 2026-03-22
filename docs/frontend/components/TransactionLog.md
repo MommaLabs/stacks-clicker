@@ -4,3 +4,6 @@
 
 It maps statuses to icons and links confirmed tx IDs to the Hiro explorer.
 Prefer this view for lightweight embeds where filters/export are unnecessary.
+
+## Maintenance Note
+- Revisit retention and truncation notes if log paging strategy changes.
