@@ -10,3 +10,5 @@ Current card set:
 
 `useMemo` is used to keep card definitions stable between renders.
 Keep stat labels consistent with transaction history terminology.
+
+- Keep stat labels synchronized with transaction history terminology for easier cross-reference.
