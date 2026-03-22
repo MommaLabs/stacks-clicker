@@ -7,3 +7,6 @@ Supported sound types:
 - `success`
 - `error`
 - Skip playback gracefully when the browser blocks audio autoplay.
+
+## Maintenance Note
+- Revalidate browser autoplay handling whenever audio asset paths or playback defaults change.
