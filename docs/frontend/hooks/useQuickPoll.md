@@ -8,3 +8,6 @@ Exposed methods:
 - `handlePollPing()`
 - `isLoading(functionName)`
 - Validate question length before `createPoll` to avoid rejected transactions.
+
+## Maintenance Note
+- Revisit poll expiry/window assumptions when backend polling cadence is adjusted.
