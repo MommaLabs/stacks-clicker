@@ -8,3 +8,6 @@ Exposed methods:
 - `ping()`
 - `isLoading(functionName)`
 - `isLoading` expects contract function keys like `click` and `multi-click`.
+
+## Maintenance Note
+- Confirm cooldown math notes stay aligned with contract-side click throttling updates.
