@@ -7,3 +7,6 @@
 - After pushing, confirm GitHub marks the release commits as `Verified`.
 - Validate production links after deployment.
 - Record the release timestamp and operator in deployment notes.
+
+## Maintenance Note
+- Re-audit this checklist whenever release gate criteria are updated.
