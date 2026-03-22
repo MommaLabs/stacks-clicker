@@ -5,3 +5,6 @@
 - Apply mitigation, then prepare root-cause notes.
 - Publish a short post-incident summary.
 - Track customer-facing status updates in a single incident thread.
+
+## Maintenance Note
+- Reconfirm escalation contacts and communication channels each release cycle.
