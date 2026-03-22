@@ -7,3 +7,5 @@ Milestones currently award:
 - silver at 50
 - gold at 100
 - keep thresholds synced with any future gamification copy changes
+
+- Re-validate streak thresholds whenever gamification rewards are rebalanced.
