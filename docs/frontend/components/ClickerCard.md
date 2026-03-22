@@ -9,3 +9,5 @@ Primary actions:
 
 A connected address is required; disconnected actions trigger error feedback.
 Keep button disabled/loading state tied to hook-level function keys.
+
+- Align displayed action cost labels with current on-chain fee assumptions before each release.
