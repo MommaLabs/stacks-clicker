@@ -13,6 +13,10 @@ export function useNetwork() {
   const [blockHeight, setBlockHeight] = useState(840000); // Realistic baseline
   const [isConnected, setIsConnected] = useState(true);
   const [network, setNetwork] = useState('mainnet');
+  const networkApiBase =
+    (import.meta.env.VITE_STACKS_NETWORK || 'mainnet').toLowerCase() === 'testnet'
+      ? 'https://api.testnet.hiro.so'
+      : 'https://api.mainnet.hiro.so';
 
   useEffect(() => {
     let isMounted = true;
@@ -21,7 +25,7 @@ export function useNetwork() {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 10000);
       try {
-        const response = await fetch('https://api.mainnet.hiro.so/v2/info', {
+        const response = await fetch(`${networkApiBase}/v2/info`, {
           signal: controller.signal,
         });
         if (!response.ok) throw new Error('Network offline');
@@ -52,7 +56,7 @@ export function useNetwork() {
       isMounted = false;
       clearInterval(interval);
     };
-  }, []);
+  }, [networkApiBase]);
 
   return { blockHeight, isConnected, network };
 }
