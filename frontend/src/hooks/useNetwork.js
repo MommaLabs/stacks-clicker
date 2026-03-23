@@ -12,7 +12,7 @@ import { useState, useEffect } from 'react';
 export function useNetwork() {
   const [blockHeight, setBlockHeight] = useState(840000); // Realistic baseline
   const [isConnected, setIsConnected] = useState(true);
-  const [network, setNetwork] = useState('mainnet');
+  const [network, setNetwork] = useState((import.meta.env.VITE_STACKS_NETWORK || 'mainnet').toLowerCase());
 
   useEffect(() => {
     let isMounted = true;
