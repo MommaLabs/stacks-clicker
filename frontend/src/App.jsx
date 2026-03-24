@@ -36,6 +36,8 @@ export default function App() {
   const { address } = useWallet();
   const { lang, setLang } = useI18n();
   const { playSound } = useSound();
+  const stacksNetwork = (import.meta.env.VITE_STACKS_NETWORK || 'mainnet').toLowerCase();
+  const explorerChain = stacksNetwork === 'testnet' ? 'testnet' : 'mainnet';
 
   // Application State
   const [txLog, setTxLog] = useState([]);
@@ -79,8 +81,8 @@ export default function App() {
         status,
         time: submittedAt.toLocaleTimeString(),
         submittedAt: submittedAt.toISOString(),
-        network: 'mainnet',
-        explorerUrl: isPending ? null : `https://explorer.hiro.so/txid/${txId}?chain=mainnet`,
+        network: explorerChain,
+        explorerUrl: isPending ? null : `https://explorer.hiro.so/txid/${txId}?chain=${explorerChain}`,
         isPending,
       };
       setTxLog((prev) => [tx, ...prev.slice(0, 49)]); // Maintain last 50 TXs
@@ -90,7 +92,7 @@ export default function App() {
       notify.custom(`${action} submitted!`, action.split(' ')[0]);
       return tx;
     },
-    [playSound]
+    [explorerChain, playSound]
   );
 
   /**
