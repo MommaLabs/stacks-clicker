@@ -70,6 +70,9 @@ export function useQuickPoll({ onTxSubmit }) {
 
   const createPoll = useCallback((question) => {
     const normalizedQuestion = String(question).trim();
+    if (!/^[\x00-\x7F]+$/.test(normalizedQuestion)) {
+      throw new Error('Poll question must use ASCII characters');
+    }
     return executeAction('📝 Create Poll', 'create-poll', [{ type: 'string-ascii', value: normalizedQuestion }]);
   }, [executeAction]);
   const handlePollPing = useCallback(() => executeAction('📡 Poll-Ping', 'poll-ping'), [executeAction]);
