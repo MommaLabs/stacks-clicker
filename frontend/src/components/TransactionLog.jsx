@@ -1,6 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
+const STACKS_NETWORK =
+  String(import.meta.env.VITE_STACKS_NETWORK || 'mainnet').trim().toLowerCase() === 'testnet'
+    ? 'testnet'
+    : 'mainnet';
+
 /**
  * Transaction Log Component
  * Displays recent transactions with status
@@ -21,7 +26,7 @@ export default function TransactionLog({ transactions = [] }) {
 
   const getExplorerLink = (txId) => {
     if (!txId || txId.startsWith('pending-')) return null;
-    return `https://explorer.hiro.so/txid/${txId}?chain=mainnet`;
+    return `https://explorer.hiro.so/txid/${txId}?chain=${STACKS_NETWORK}`;
   };
 
   if (transactions.length === 0) {
