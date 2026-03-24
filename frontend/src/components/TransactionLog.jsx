@@ -6,6 +6,9 @@ import PropTypes from 'prop-types';
  * Displays recent transactions with status
  */
 export default function TransactionLog({ transactions = [] }) {
+  const network = (import.meta.env.VITE_STACKS_NETWORK || 'mainnet').toLowerCase();
+  const explorerChain = network === 'testnet' ? 'testnet' : 'mainnet';
+
   const getStatusIcon = (status) => {
     switch (status) {
       case 'success':
@@ -21,7 +24,7 @@ export default function TransactionLog({ transactions = [] }) {
 
   const getExplorerLink = (txId) => {
     if (!txId || txId.startsWith('pending-')) return null;
-    return `https://explorer.hiro.so/txid/${txId}?chain=mainnet`;
+    return `https://explorer.hiro.so/txid/${txId}?chain=${explorerChain}`;
   };
 
   if (transactions.length === 0) {
