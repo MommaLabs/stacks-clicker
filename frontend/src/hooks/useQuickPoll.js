@@ -4,7 +4,7 @@ import { callContract } from '../utils/walletconnect';
 /** @constant {string} Smart contract deployer address */
 const DEPLOYER = 'SP5K2RHMSBH4PAP4PGX77MCVNK1ZEED07CWX9TJT';
 /** @constant {string} QuickPoll contract name */
-const CONTRACT_NAME = 'quickpoll-v2p';
+const CONTRACT_NAME = 'quickpoll-v2m';
 
 /**
  * Custom hook for interacting with the QuickPoll smart contract.
