@@ -63,10 +63,13 @@ export function useQuickPoll({ onTxSubmit }) {
     }
   }, [onTxSubmit]);
 
-  const vote = useCallback((pollId, option) => executeAction('🗳️ Vote', 'vote', [
-    { type: 'uint128', value: pollId.toString() },
-    { type: 'uint128', value: option.toString() }
-  ]), [executeAction]);
+  const vote = useCallback((pollId, option) => {
+    const voteYesFlag = option === true || option === 1 || option === 'yes';
+    return executeAction('🗳️ Vote', 'vote', [
+      { type: 'uint128', value: pollId.toString() },
+      { type: 'bool', value: voteYesFlag }
+    ]);
+  }, [executeAction]);
 
   const createPoll = useCallback((question) => {
     const normalizedQuestion = String(question).trim();
