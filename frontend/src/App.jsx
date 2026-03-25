@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 // import OnboardingTour from './components/OnboardingTour';
 // import FloatingActionButton from './components/FloatingActionButton';
 import { useWallet } from './context/WalletContext';
+import { ModalProvider } from './context/ModalContext';
 import ParticleOverlay from './components/common/ParticleOverlay';
 import PerformanceOverlay from './components/common/PerformanceOverlay';
 import ScrollToTop from './components/common/ScrollToTop';
@@ -147,30 +148,31 @@ export default function App() {
         <Header theme={theme} toggleTheme={toggleTheme} currentLang={lang} onLangChange={setLang} />
       </React.Suspense>
 
-      <div className="layout-content" role="presentation">
-        <div className="stats-section-container">
-          <React.Suspense fallback={<SkeletonLoader height="120px" borderRadius="16px" theme={theme} />}>
-            <PlayerStats stats={stats} txCount={txLog.length} />
-          </React.Suspense>
+      <ModalProvider>
+        <div className="layout-content" role="presentation">
+          <div className="stats-section-container">
+            <React.Suspense fallback={<SkeletonLoader height="120px" borderRadius="16px" theme={theme} />}>
+              <PlayerStats stats={stats} txCount={txLog.length} />
+            </React.Suspense>
+          </div>
+
+          <main id="main-content" className="app-main" tabIndex={-1} style={{ outline: 'none' }}>
+            <React.Suspense fallback={<SkeletonLoader height="500px" borderRadius="32px" />}>
+              <MainGrid
+                address={address}
+                stats={stats}
+                clicker={clicker}
+                tipjar={tipjar}
+                quickpoll={quickpoll}
+              />
+            </React.Suspense>
+
+            <React.Suspense fallback={<SkeletonLoader height="400px" borderRadius="32px" />}>
+              <TransactionHistory txLog={txLog} />
+            </React.Suspense>
+          </main>
         </div>
-
-
-        <main id="main-content" className="app-main" tabIndex={-1} style={{ outline: 'none' }}>
-          <React.Suspense fallback={<SkeletonLoader height="500px" borderRadius="32px" />}>
-            <MainGrid
-              address={address}
-              stats={stats}
-              clicker={clicker}
-              tipjar={tipjar}
-              quickpoll={quickpoll}
-            />
-          </React.Suspense>
-
-          <React.Suspense fallback={<SkeletonLoader height="400px" borderRadius="32px" />}>
-            <TransactionHistory txLog={txLog} />
-          </React.Suspense>
-        </main>
-      </div>
+      </ModalProvider>
 
       <Footer />
       <React.Suspense fallback={null}>
@@ -192,5 +194,6 @@ export default function App() {
         <MilestoneCelebration celebration={celebration} />
       </React.Suspense>
     </div>
+
   );
 }
