@@ -32,17 +32,29 @@ export default function ScrollToTop() {
           type="button"
           className="scroll-to-top secondary-button btn-sm glass-card"
           onClick={scrollToTop}
-          initial={{ opacity: 0, scale: 0.5, y: 20 }}
+          initial={{ opacity: 0, scale: 0.3, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.5, y: 20 }}
-          whileHover={{ scale: 1.1, backgroundColor: 'var(--border)' }}
-          whileTap={{ scale: 0.9 }}
+          exit={{ opacity: 0, scale: 0.3, y: 50, transition: { duration: 0.2 } }}
+          whileHover={{ 
+            y: -5, 
+            scale: 1.1, 
+            backgroundColor: 'var(--primary)',
+            boxShadow: '0 10px 25px -5px var(--primary-glow)' 
+          }}
+          whileTap={{ scale: 0.9, y: 0 }}
           onHoverStart={() => playSound('hover')}
-          transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 15 }}
           aria-label="Scroll back to top of the page"
           title="Scroll to Top"
         >
-          <span aria-hidden="true">▲</span>
+          <motion.span 
+            initial={{ y: 2 }}
+            animate={{ y: [2, -2, 2] }}
+            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+            aria-hidden="true"
+          >
+            ▲
+          </motion.span>
         </motion.button>
       )}
     </AnimatePresence>
