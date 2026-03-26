@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useReducer, useState, useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -23,6 +23,7 @@ import { useBattery } from './hooks/useBattery';
 import { useNetworkStatus } from './hooks/useNetworkStatus';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
+import { useLocalStorage } from './hooks/useLocalStorage';
 
 // Lazy load heavy components for optimized initial paint
 const MainGrid = React.lazy(() => import('./components/MainGrid'));
@@ -31,6 +32,44 @@ const QuickActions = React.lazy(() => import('./components/QuickActions'));
 const NetworkHeartbeat = React.lazy(() => import('./components/NetworkHeartbeat'));
 const OnboardingTour = React.lazy(() => import('./components/OnboardingTour'));
 const FloatingActionButton = React.lazy(() => import('./components/FloatingActionButton'));
+const TransactionHistory = React.lazy(() => import('./components/TransactionHistory'));
+
+const initialState = {
+  stats: { clicks: 0, tips: 0, votes: 0 },
+  particleTrigger: 0
+};
+
+function appReducer(state, action) {
+  switch (action.type) {
+    case 'CLICK':
+      return {
+        ...state,
+        stats: { ...state.stats, clicks: state.stats.clicks + 1 },
+        particleTrigger: state.particleTrigger + 1
+      };
+    case 'TIP':
+      return {
+        ...state,
+        stats: { ...state.stats, tips: state.stats.tips + 1 },
+        particleTrigger: state.particleTrigger + 1
+      };
+    case 'VOTE':
+      return {
+        ...state,
+        stats: { ...state.stats, votes: state.stats.votes + 1 },
+        particleTrigger: state.particleTrigger + 1
+      };
+    case 'MILESTONE':
+      return {
+        ...state,
+        particleTrigger: state.particleTrigger + 5
+      };
+    case 'SET_STATS':
+      return { ...state, stats: action.payload };
+    default:
+      return state;
+  }
+}
 
 /**
  * Main application component for the Stacks Clicker v2.
@@ -46,19 +85,34 @@ export default function App() {
   const { lang, setLang } = useI18n();
   const { playSound } = useSound();
 
-  // Application State
+  // Persistent stats storage
+  const [persistedStats, setPersistedStats] = useLocalStorage('stacks-game-stats', initialState.stats);
+
+  // Application State Reducer
+  const [state, dispatch] = useReducer(appReducer, {
+    ...initialState,
+    stats: persistedStats
+  });
+
+  const { stats, particleTrigger } = state;
+
+  // Sync reducer stats back to local storage
+  useEffect(() => {
+    setPersistedStats(stats);
+  }, [stats, setPersistedStats]);
+
+  // Transaction History
   const { txLog, addTxToLog, setTxLog, clearLog } = useTransactionHistory({
     playSound,
-    onTxAdded: () => setParticleTrigger((prev) => prev + 1),
+    onTxAdded: () => dispatch({ type: 'MILESTONE' }), // Reuse milestone for simple burst
   });
-  const [stats, setStats] = useState({ clicks: 0, tips: 0, votes: 0 });
+
   const { celebration } = useMilestones({
     stats,
     onMilestone: (total) => {
-      setParticleTrigger((prev) => prev + 5);
+      dispatch({ type: 'MILESTONE' });
     },
   });
-  const [particleTrigger, setParticleTrigger] = useState(0);
 
   // Theme Management
   const { theme, toggleTheme } = useTheme();
@@ -74,11 +128,11 @@ export default function App() {
       const normalizedAction = String(action).toLowerCase();
       // Update local reactive stats for immediate feedback (optimistic logic)
       if (normalizedAction.includes('click')) {
-        setStats((prev) => ({ ...prev, clicks: prev.clicks + 1 }));
+        dispatch({ type: 'CLICK' });
       } else if (normalizedAction.includes('tip')) {
-        setStats((prev) => ({ ...prev, tips: prev.tips + 1 }));
+        dispatch({ type: 'TIP' });
       } else if (normalizedAction.includes('vote')) {
-        setStats((prev) => ({ ...prev, votes: prev.votes + 1 }));
+        dispatch({ type: 'VOTE' });
       }
     },
   });
