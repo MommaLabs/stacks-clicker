@@ -24,6 +24,17 @@ function PlayerStats({ stats, txCount }) {
     { label: 'Session TXs', value: txCount, isGrowing: txCount > prevTxCount, icon: '📦', color: 'pink', tooltip: 'Transactions in this session.' }
   ], [stats, txCount, prevStats, prevTxCount]);
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2
+      }
+    }
+  };
+
   return (
     <section
       className="stats-bar"
@@ -32,11 +43,19 @@ function PlayerStats({ stats, txCount }) {
     >
       <h3 id="stats-bar-title" className="sr-only">Your Player Statistics Overview</h3>
       <div className="stats-cards-wrapper">
-        <div className="stats-cards stats-grid" role="group" aria-label="Aggregate Player Performance Metrics">
+        <motion.div 
+          className="stats-cards stats-grid" 
+          role="group" 
+          aria-label="Aggregate Player Performance Metrics"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
           {statItems.map((item, index) => (
             <StatsCard key={item.label} {...item} index={index} />
           ))}
-        </div>
+        </motion.div>
       </div>
 
     </section>
