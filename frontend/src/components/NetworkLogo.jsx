@@ -4,15 +4,17 @@ import { motion } from 'framer-motion';
 /**
  * Animated SVG logo for the Stacks Clicker dApp.
  */
-export default function NetworkLogo() {
+export default function NetworkLogo({ isSyncing = false }) {
   return (
     <motion.div
-      className="logo-glow"
+      className={`logo-glow ${isSyncing ? 'syncing' : ''}`}
       style={{ willChange: 'transform' }}
       whileHover={{ scale: 1.15, filter: 'brightness(1.2) drop-shadow(0 0 8px var(--primary-glow))' }}
-      animate={{ rotate: [0, 5, -5, 0] }}
+      animate={isSyncing ? { rotate: 360 } : { rotate: [0, 5, -5, 0] }}
       transition={{ 
-        rotate: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+        rotate: isSyncing 
+          ? { duration: 2, repeat: Infinity, ease: "linear" }
+          : { duration: 4, repeat: Infinity, ease: "easeInOut" },
         scale: { type: 'spring', stiffness: 300, damping: 15 }
       }}
       role="img"

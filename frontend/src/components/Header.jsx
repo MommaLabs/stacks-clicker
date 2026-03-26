@@ -38,7 +38,7 @@ function Header({ theme, toggleTheme }) {
           aria-label="Stacks Clicker Logo"
           title="Stacks Clicker Logo"
         >
-          <NetworkLogo />
+          <NetworkLogo isSyncing={isScrolled} />
           <h1 className="header-title text-gradient" aria-label="Stacks Clicker Dashboard">Stacks Clicker</h1>
         </div>
 
