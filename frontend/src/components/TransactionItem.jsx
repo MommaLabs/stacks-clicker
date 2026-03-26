@@ -42,9 +42,9 @@ function TransactionItem({
         tabIndex={0}
         drag="x"
         dragConstraints={{ left: -140, right: 0 }}
-        dragElastic={0.05}
-
-        whileDrag={{ scale: 1.02 }}
+        dragElastic={0.15}
+        dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
+        whileDrag={{ scale: 1.01, cursor: 'grabbing' }}
         whileFocus={{
           scale: 1.01,
           borderColor: 'var(--primary)',
