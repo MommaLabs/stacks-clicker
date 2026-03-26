@@ -31,6 +31,13 @@ function Header({ theme, toggleTheme }) {
     <header 
       className={`app-header ${isScrolled ? 'header-scrolled' : ''}`}
       role="banner"
+      style={{
+        backdropFilter: isScrolled ? 'blur(16px)' : 'blur(0px)',
+        backgroundColor: isScrolled ? 'var(--glass-bg-scrolled)' : 'transparent',
+        borderBottom: isScrolled ? '1px solid var(--glass-border)' : '1px solid transparent',
+        boxShadow: isScrolled ? '0 4px 30px rgba(0, 0, 0, 0.1)' : 'none',
+        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
+      }}
     >
       <div className="header-content">
         <div 
