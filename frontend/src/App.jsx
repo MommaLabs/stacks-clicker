@@ -72,6 +72,14 @@ export default function App() {
     onTxSubmit: (action, txId) => {
       addTxToLog(action, txId);
       const normalizedAction = String(action).toLowerCase();
+      
+      // Determine particle intensity based on action
+      let particleCount = 8;
+      if (normalizedAction.includes('multi')) particleCount = 25;
+      if (normalizedAction.includes('tip')) particleCount = 15;
+      
+      setParticleTrigger({ id: Date.now(), count: particleCount });
+
       // Update local reactive stats for immediate feedback (optimistic logic)
       if (normalizedAction.includes('click')) {
         setStats((prev) => ({ ...prev, clicks: prev.clicks + 1 }));
