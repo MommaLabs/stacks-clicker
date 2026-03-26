@@ -17,15 +17,29 @@ import { motion } from 'framer-motion';
 function ActionCard({ title, subtitle, icon, iconClass = '', children }) {
   const id = useId();
   const titleId = `action-title-${id}`;
+  
+  const mouseX = motion.useMotionValue(0);
+  const mouseY = motion.useMotionValue(0);
+
+  function handleMouseMove({ currentTarget, clientX, clientY }) {
+    const { left, top } = currentTarget.getBoundingClientRect();
+    mouseX.set(clientX - left);
+    mouseY.set(clientY - top);
+  }
 
   return (
     <motion.div
-      className="action-card glass-card"
+      className="action-card glass-card premium-hover-effect"
+      onMouseMove={handleMouseMove}
       role="region"
       aria-labelledby={titleId}
       aria-describedby={subtitle ? `action-desc-${id}` : undefined}
       layout
-      style={{ willChange: 'transform, opacity' }}
+      style={{ 
+        willChange: 'transform, opacity',
+        position: 'relative',
+        overflow: 'hidden'
+      }}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
@@ -41,8 +55,24 @@ function ActionCard({ title, subtitle, icon, iconClass = '', children }) {
         boxShadow: '0 0 0 4px var(--primary-glow)'
       }}
       transition={{ type: 'spring', stiffness: 350, damping: 20 }}
-
     >
+      {/* Dynamic Mouse Spotlight Glow */}
+      <motion.div
+        className="highlight-spotlight"
+        style={{
+          background: motion.useMotionTemplate`
+            radial-gradient(
+              400px circle at ${mouseX}px ${mouseY}px,
+              rgba(99, 102, 241, 0.15),
+              transparent 80%
+            )
+          `,
+          position: 'absolute',
+          inset: -1,
+          pointerEvents: 'none',
+          zIndex: 0
+        }}
+      />
       <div className="contract-header">
         <div className={`contract-icon ${iconClass}`} aria-hidden="true">{icon}</div>
         <div>
