@@ -1,5 +1,4 @@
-import React, { memo } from 'react';
-import PropTypes from 'prop-types';
+import { motion, LayoutGroup } from 'framer-motion';
 import InteractionStreaks from './InteractionStreaks';
 import ClickerCard from './ClickerCard';
 import TipJarCard from './TipJarCard';
@@ -31,11 +30,13 @@ function MainGrid({
     >
       <h2 className="section-title" id="interactions-title" aria-label="Available Interactions Dashboard">Interactions</h2>
       <InteractionStreaks totalInteractions={stats.clicks + stats.tips + stats.votes} />
-      <div className="cards-container main-interaction-grid" role="group" aria-label="Available Interaction Panels">
-        <ClickerCard address={address} clicker={clicker} />
-        <TipJarCard address={address} tipjar={tipjar} />
-        <QuickPollCard address={address} quickpoll={quickpoll} />
-      </div>
+      <LayoutGroup>
+        <div className="cards-container main-interaction-grid" role="group" aria-label="Available Interaction Panels">
+          <ClickerCard address={address} clicker={clicker} />
+          <TipJarCard address={address} tipjar={tipjar} />
+          <QuickPollCard address={address} quickpoll={quickpoll} />
+        </div>
+      </LayoutGroup>
     </section>
   );
 }
