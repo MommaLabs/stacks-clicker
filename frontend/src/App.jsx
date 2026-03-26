@@ -24,6 +24,8 @@ import { useNetworkStatus } from './hooks/useNetworkStatus';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 
+import { useLocalStorage } from './hooks/useLocalStorage';
+
 // Lazy load heavy components for optimized initial paint
 const MainGrid = React.lazy(() => import('./components/MainGrid'));
 const PlayerStats = React.lazy(() => import('./components/PlayerStats'));
@@ -51,7 +53,7 @@ export default function App() {
     playSound,
     onTxAdded: () => setParticleTrigger((prev) => prev + 1),
   });
-  const [stats, setStats] = useState({ clicks: 0, tips: 0, votes: 0 });
+  const [stats, setStats] = useLocalStorage('stacks-game-stats', { clicks: 0, tips: 0, votes: 0 });
   const { celebration } = useMilestones({
     stats,
     onMilestone: (total) => {

@@ -1,4 +1,5 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
+import { useLocalStorage } from './useLocalStorage';
 import { notify } from '../utils/toast';
 import { useDocumentVisibility } from './useDocumentVisibility';
 
@@ -12,7 +13,7 @@ import { useDocumentVisibility } from './useDocumentVisibility';
  * @returns {Object} { txLog, addTxToLog, setTxLog }
  */
 export function useTransactionHistory({ playSound, onTxAdded }) {
-  const [txLog, setTxLog] = useState([]);
+  const [txLog, setTxLog] = useLocalStorage('stacks-tx-log', []);
   const isVisible = useDocumentVisibility();
 
   useEffect(() => {
