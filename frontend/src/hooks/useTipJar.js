@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { callContract } from '../utils/walletconnect';
 import { useNotifications } from './useNotifications';
+import { parseContractError } from '../utils/errors';
 import { DEPLOYER, TIPJAR_CONTRACT as CONTRACT_NAME } from '../utils/constants';
 
 /**
@@ -56,13 +57,14 @@ export function useTipJar({ onTxSubmit }) {
       onTxSubmit?.(displayName, result.txId);
       return result;
     } catch (err) {
-      showError(`${displayName} failed.`);
+      const userFriendlyError = parseContractError(err);
+      showError(userFriendlyError);
       console.error(`${displayName} failed:`, err);
       throw err;
     } finally {
       setLoading(key, false);
     }
-  }, [onTxSubmit]);
+  }, [onTxSubmit, setLoading, showError, showLoading]);
 
   const tip = useCallback((amount = 1000) => executeAction('💰 Tip', 'tip', [{ type: 'uint128', value: amount.toString() }]), [executeAction]);
   const withdraw = useCallback(() => executeAction('💸 Withdraw', 'withdraw'), [executeAction]);
