@@ -64,7 +64,21 @@ export function useTipJar({ onTxSubmit }) {
     }
   }, [onTxSubmit]);
 
-  const tip = useCallback((amount = 1000) => executeAction('💰 Tip', 'tip', [{ type: 'uint128', value: amount.toString() }]), [executeAction]);
+  const tip = useCallback(
+    (amount = 1000) => {
+      const numericAmount = Number(amount);
+      if (isNaN(numericAmount) || numericAmount <= 0) {
+        showError('Invalid tip amount. Must be a positive number.');
+        return;
+      }
+      if (numericAmount < 100) {
+        showError('Minimum tip is 100 micro-STX.');
+        return;
+      }
+      return executeAction('💰 Tip', 'tip', [{ type: 'uint128', value: numericAmount.toString() }]);
+    },
+    [executeAction, showError]
+  );
   const withdraw = useCallback(() => executeAction('💸 Withdraw', 'withdraw'), [executeAction]);
   const handleSelfPing = useCallback(() => executeAction('📡 Self-Ping', 'self-ping'), [executeAction]);
 
