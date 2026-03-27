@@ -66,7 +66,7 @@ Stacks Clicker aims to be more than just a game; it is a gateway for users to ex
 git clone https://github.com/AdekunleBamz/stacks-clicker.git && cd stacks-clicker/frontend
 
 # Install & Run
-npm install && cp .env.example .env && npm run dev
+npm ci && cp .env.example .env && npm run dev
 ```
 
 ## Key Interactions 🎮
