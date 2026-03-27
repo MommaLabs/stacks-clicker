@@ -19,7 +19,7 @@ Thank you for your interest in contributing! We follow an atomic-commit workflow
 
 ```bash
 cd frontend
-npm install
+npm ci
 cp .env.example .env # Add your WalletConnect ID
 npm run dev
 ```
@@ -29,4 +29,3 @@ For smart contract changes, use [Clarinet](https://github.com/hirosystems/clarin
 ## License
 
 By contributing, you agree that your work will be licensed under the MIT License.
-
