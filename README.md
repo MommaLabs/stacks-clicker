@@ -132,6 +132,7 @@ Shared branch commits should be SSH signed before they are pushed. You can confi
 - **Blank QR Code**: Ensure `VITE_WALLETCONNECT_PROJECT_ID` is correctly set in your `.env` file and that you have a stable internet connection.
 - **Transaction Failed**: Check if you have enough STX for gas fees. Re-connecting your wallet can often resolve stale session issues.
 - **UI Not Updating**: Try a hard refresh (`Cmd+Shift+R` or `Ctrl+F5`) to clear the local cache and reload the latest assets.
+- **Wrong Network Explorer Link**: Confirm `VITE_STACKS_NETWORK` in `frontend/.env` matches the wallet network before retesting.
 
 ## License 📄
 
