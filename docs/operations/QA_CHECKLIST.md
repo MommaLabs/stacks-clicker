@@ -7,6 +7,7 @@
 - Run at least one smoke pass on a constrained network profile to catch timeout-sensitive flows.
 - Confirm burst submissions surface retry timing instead of repeating immediate broadcast failures.
 - Validate reduced-motion mode does not hide critical status feedback.
+- Capture one failed transaction example with txid/rejection details for support handoff quality.
 
 ## Maintenance Note
 - Update regression focus areas after every major feature rollout.
