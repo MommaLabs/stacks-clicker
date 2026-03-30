@@ -72,3 +72,4 @@ Current active contract names used by the frontend:
 Need help? Open an issue on [GitHub](https://github.com/AdekunleBamz/stacks-clicker/issues).
 
 - Keep local env values network-specific when switching between test and main environments.
+- Prefer separate browser profiles per network so wallet sessions do not leak between environments.
