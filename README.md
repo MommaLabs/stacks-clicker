@@ -9,7 +9,7 @@ Stacks Clicker aims to be more than just a game; it is a gateway for users to ex
 
 ## Project Structure 📁
 
-- `contracts/`: Clarity smart contracts [detailed here](contracts/README.md).
+- `contracts/`: Clarity smart contracts.
 - `frontend/`: React-based web application (Vite, Framer Motion).
 - `deployments/`: Network-specific deployment plans.
 - `docs/`: Additional technical documentation and guides.
@@ -139,4 +139,4 @@ Shared branch commits should be SSH signed before they are pushed. You can confi
 MIT License. See [LICENSE](LICENSE) for details.
 
 ---
-*Built with ❤️ by Antigravity - Advanced Agentic Coding @ Google DeepMind*
+*Built with ❤️ by the [TimeFi Team](https://github.com/AdekunleBamz)*
