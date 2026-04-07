@@ -164,7 +164,10 @@
 ;; PUBLIC FUNCTIONS
 ;; ============================================
 
-;; Simple click - costs 0.0001 STX
+;; --- CLICKER FUNCTIONS ---
+
+;; @desc click: Records a single click and collects the interaction fee
+;; @returns (ok uint) representing the user's updated click count or (err uint)
 (define-public (click)
   (let
     (
@@ -198,7 +201,9 @@
   )
 )
 
-;; Multi-click - costs 0.0001 STX (capped at 100)
+;; @desc multi-click: Records multiple clicks in a single transaction (capped at 100)
+;; @param count: The number of clicks to record
+;; @returns (ok uint) representing the number of clicks added or (err uint)
 (define-public (multi-click (count uint))
   (let
     (
@@ -234,7 +239,8 @@
   )
 )
 
-;; Reset streak - costs 0.0001 STX
+;; @desc reset-streak: Resets the user's click streak to zero
+;; @returns (ok bool) or (err uint)
 (define-public (reset-streak)
   (begin
     (try! (check-not-paused))
