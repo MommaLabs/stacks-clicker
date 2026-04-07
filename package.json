@@ -34,9 +34,13 @@
     "frontend:lint": "npm --prefix frontend run lint",
     "contracts:check": "clarinet check",
     "contracts:test": "clarinet test",
+    "format": "prettier --write .",
     "clean": "rm -rf node_modules frontend/node_modules frontend/dist"
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.1"
   }
 }
