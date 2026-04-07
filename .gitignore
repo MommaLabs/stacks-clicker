@@ -104,3 +104,8 @@ test-results/
 
 # Debug files
 *.dbg
+
+# Clarinet
+.clarinet/
+target/
+out/
