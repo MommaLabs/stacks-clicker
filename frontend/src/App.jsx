@@ -23,6 +23,8 @@ const MainGrid = React.lazy(() => import('./components/MainGrid'));
 const PlayerStats = React.lazy(() => import('./components/PlayerStats'));
 const TransactionHistory = React.lazy(() => import('./components/TransactionHistory'));
 
+const MAX_TX_LOG_ENTRIES = 50;
+
 /**
  * Main application component for the Stacks Clicker v2.
  * Orchestrates global state, blockchain interactions, theme management, and responsive layout.
@@ -85,7 +87,7 @@ export default function App() {
         explorerUrl: isPending ? null : `https://explorer.hiro.so/txid/${txId}?chain=${configuredNetwork}`,
         isPending,
       };
-      setTxLog((prev) => [tx, ...prev.slice(0, 49)]); // Maintain last 50 TXs
+      setTxLog((prev) => [tx, ...prev.slice(0, MAX_TX_LOG_ENTRIES - 1)]); // Maintain last N TXs
       setParticleTrigger((prev) => prev + 1);
       playSound('success');
 
