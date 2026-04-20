@@ -8,6 +8,11 @@ import { useEffect } from 'react';
  * @param {Object} options.actions - Action map for specific keys
  * @param {Function} options.playSound - Function to play feedback sounds
  */
+export const SHORTCUT_KEYS = {
+  CLICK: 'c',
+  TIP: 't',
+};
+
 export function useKeyboardShortcuts({ isEnabled, actions, playSound }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -21,11 +26,11 @@ export function useKeyboardShortcuts({ isEnabled, actions, playSound }) {
         return;
       }
 
-      if (e.key.toLowerCase() === 'c' && actions.click) {
+      if (e.key.toLowerCase() === SHORTCUT_KEYS.CLICK && actions.click) {
         playSound('click');
         actions.click();
       }
-      if (e.key.toLowerCase() === 't' && actions.tip) {
+      if (e.key.toLowerCase() === SHORTCUT_KEYS.TIP && actions.tip) {
         playSound('click');
         actions.tip(1000); // Standard quick tip amount (micro-STX)
       }

@@ -128,7 +128,7 @@ export default function App() {
 
   useEffect(() => {
     const handleGlobalEsc = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === ESCAPE_KEY) {
         setCelebration(null);
         document.getElementById('main-content')?.focus();
       }
@@ -142,9 +142,11 @@ export default function App() {
    * Scales visual feedback (particles) during significant achievements.
    */
   useEffect(() => {
-    const milestones = [10, 50, 100, 500];
+    const INTERACTION_MILESTONES = [10, 50, 100, 500];
+    const ESCAPE_KEY = 'Escape';
+
     const total = stats.clicks + stats.tips + stats.votes;
-    if (milestones.includes(total) && total > 0) {
+    if (INTERACTION_MILESTONES.includes(total) && total > 0) {
       setCelebration(`Level Up: ${total} Interactions!`);
       setParticleTrigger((prev) => prev + 5); // Execute a massive burst
       window.clearTimeout(celebrationTimeoutRef.current);
