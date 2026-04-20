@@ -1,5 +1,8 @@
 import React, { memo } from 'react';
 
+ */
+const APP_VERSION = '1.0.0';
+
 /**
  * Standard application footer component.
  * Displays copyright information, version number, and social media links.
@@ -9,7 +12,6 @@ import React, { memo } from 'react';
  * @returns {JSX.Element} The rendered footer
  */
 const Footer = memo(function Footer() {
-  const version = '1.0.0';
   const currentYear = new Date().getFullYear();
 
   return (
@@ -24,7 +26,7 @@ const Footer = memo(function Footer() {
             on Stacks
           </small>
           <span className="app-version" title="Current Interface Version">
-            v{version}
+            v{APP_VERSION}
           </span>
         </section>
 
