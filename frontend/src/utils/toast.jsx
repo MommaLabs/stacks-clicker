@@ -2,6 +2,8 @@ import React from 'react';
 import { toast } from 'react-hot-toast';
 import { motion } from 'framer-motion';
 
+const DEFAULT_TOAST_DURATION_MS = 4000;
+
 const getIconForType = (type) => {
   switch (type) {
     case 'success':
@@ -100,12 +102,12 @@ const GlassToast = ({ t, message, type, isLoading = false }) => {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-        <div style={{ 
-          background: `${color}15`, 
-          padding: '8px', 
-          borderRadius: '50%', 
-          display: 'flex', 
-          alignItems: 'center', 
+        <div style={{
+          background: `${color}15`,
+          padding: '8px',
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
           justifyContent: 'center',
           border: `1px solid ${color}30`
         }}>
@@ -113,12 +115,12 @@ const GlassToast = ({ t, message, type, isLoading = false }) => {
         </div>
         <span style={{ letterSpacing: '0.02em', textShadow: '0 2px 4px rgba(0,0,0,0.5)' }}>{message}</span>
       </div>
-      
+
       {!isLoading && (
         <motion.div
           initial={{ width: '100%' }}
           animate={{ width: 0 }}
-          transition={{ duration: (t.duration || 4000) / 1000, ease: 'linear' }}
+          transition={{ duration: (t.duration || DEFAULT_TOAST_DURATION_MS) / 1000, ease: 'linear' }}
           style={{
             position: 'absolute',
             bottom: 0,
