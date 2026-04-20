@@ -1,13 +1,10 @@
-import { useEffect } from 'react';
+export const SHORTCUT_KEYS = {
+  CLICK: 'c',
+  TIP: 't',
+};
 
-/**
- * Custom hook to manage global keyboard shortcuts for the application.
- * 
- * @param {Object} options - Shortcut configurations
- * @param {boolean} options.isEnabled - Whether shortcuts are active
- * @param {Object} options.actions - Action map for specific keys
- * @param {Function} options.playSound - Function to play feedback sounds
- */
+export const QUICK_TIP_AMOUNT = 1000;
+
 export function useKeyboardShortcuts({ isEnabled, actions, playSound }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -21,13 +18,13 @@ export function useKeyboardShortcuts({ isEnabled, actions, playSound }) {
         return;
       }
 
-      if (e.key.toLowerCase() === 'c' && actions.click) {
+      if (e.key.toLowerCase() === SHORTCUT_KEYS.CLICK && actions.click) {
         playSound('click');
         actions.click();
       }
-      if (e.key.toLowerCase() === 't' && actions.tip) {
+      if (e.key.toLowerCase() === SHORTCUT_KEYS.TIP && actions.tip) {
         playSound('click');
-        actions.tip(1000); // Standard quick tip amount (micro-STX)
+        actions.tip(QUICK_TIP_AMOUNT); // Standard quick tip amount (micro-STX)
       }
     };
 

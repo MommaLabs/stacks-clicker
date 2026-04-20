@@ -4,13 +4,14 @@
  *
  * @module utils/validation
  */
+export const MIN_TIP_AMOUNT = 100;
 
 export const SCHEMAS = {
   CLICK: {
     amount: (val) => typeof val === 'number' && val > 0,
   },
   TIP: {
-    amount: (val) => typeof val === 'number' && val >= 100,
+    amount: (val) => typeof val === 'number' && val >= MIN_TIP_AMOUNT,
     recipient: (val) => typeof val === 'string' && val.startsWith('SP'),
   },
   POLL: {
