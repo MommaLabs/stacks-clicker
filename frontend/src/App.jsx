@@ -17,6 +17,7 @@ import { useInteractions } from './hooks/useInteractions';
 import { useSound } from './hooks/useSound';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
+import { STORAGE_KEYS, THEMES, STACKS_NETWORK } from './utils/constants';
 
 // Lazy load heavy components for optimized initial paint
 const MainGrid = React.lazy(() => import('./components/MainGrid'));

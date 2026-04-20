@@ -2,11 +2,10 @@
  * Centralized constants for the Stacks Clicker application.
  */
 
+const RAW_NETWORK = String(import.meta.env.VITE_STACKS_NETWORK || 'mainnet').trim().toLowerCase();
+
 /** @type {string} Network environment */
-export const STACKS_NETWORK =
-  String(import.meta.env.VITE_STACKS_NETWORK || 'mainnet').trim().toLowerCase() === 'testnet'
-    ? 'testnet'
-    : 'mainnet';
+export const STACKS_NETWORK = RAW_NETWORK === 'testnet' ? 'testnet' : 'mainnet';
 
 /** @type {string} Smart contract deployer address */
 export const DEPLOYER = String(
