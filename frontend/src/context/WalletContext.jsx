@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import PropTypes from 'prop-types';
 import { showConnect, disconnect } from '@stacks/connect';
 import toast from 'react-hot-toast';
+import { STORAGE_KEYS } from '../utils/constants';
 
 /**
  * @typedef {Object} WalletContextValue
@@ -46,7 +47,7 @@ export function WalletProvider({ children }) {
     }
 
     try {
-      const stored = window.localStorage.getItem('stacks-session');
+      const stored = window.localStorage.getItem(STORAGE_KEYS.STACKS_SESSION);
       if (stored) {
         const userData = JSON.parse(stored);
         const nextAddress =
@@ -88,7 +89,7 @@ export function WalletProvider({ children }) {
   const disconnectWallet = useCallback(() => {
     disconnect();
     if (typeof window !== 'undefined') {
-      window.localStorage.removeItem('stacks-session');
+      window.localStorage.removeItem(STORAGE_KEYS.STACKS_SESSION);
     }
     setAddress(null);
     toast('Wallet disconnected', { icon: '👋' });
@@ -100,7 +101,7 @@ export function WalletProvider({ children }) {
     }
 
     const handleStorage = (event) => {
-      if (event.key === 'stacks-session') {
+      if (event.key === STORAGE_KEYS.STACKS_SESSION) {
         checkConnection();
       }
     };

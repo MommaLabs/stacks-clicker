@@ -17,6 +17,7 @@ import { useInteractions } from './hooks/useInteractions';
 import { useSound } from './hooks/useSound';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
+import { STORAGE_KEYS } from './utils/constants';
 
 // Lazy load heavy components for optimized initial paint
 const MainGrid = React.lazy(() => import('./components/MainGrid'));
@@ -47,7 +48,7 @@ export default function App() {
   const celebrationTimeoutRef = useRef(null);
 
   // Theme Management (Persisted via LocalStorage)
-  const [theme, setTheme] = useLocalStorage('theme', 'dark');
+  const [theme, setTheme] = useLocalStorage(STORAGE_KEYS.THEME, 'dark');
 
   /**
    * Effect to synchronize the HTML data-theme attribute with the current application theme.

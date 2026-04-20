@@ -41,6 +41,12 @@ export const CONFIG = {
 /** @type {string} Explorer tx URL prefix */
 export const HIRO_EXPLORER_TX_BASE = `${CONFIG.EXPLORER_URL}/txid/`;
 
+/** @type {Object} Local storage keys */
+export const STORAGE_KEYS = {
+  THEME: 'theme',
+  STACKS_SESSION: 'stacks-session',
+};
+
 export default {
   DEPLOYER,
   CLICKER_CONTRACT,
@@ -50,4 +56,5 @@ export default {
   STACKS_NETWORK,
   CONFIG,
   HIRO_EXPLORER_TX_BASE,
+  STORAGE_KEYS,
 };
