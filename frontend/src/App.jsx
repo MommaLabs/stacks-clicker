@@ -47,7 +47,7 @@ export default function App() {
   const celebrationTimeoutRef = useRef(null);
 
   // Theme Management (Persisted via LocalStorage)
-  const [theme, setTheme] = useLocalStorage('theme', 'dark');
+  const [theme, setTheme] = useLocalStorage(STORAGE_KEYS.THEME, THEMES.DARK);
 
   /**
    * Effect to synchronize the HTML data-theme attribute with the current application theme.
@@ -60,7 +60,7 @@ export default function App() {
    * Toggles between 'light' and 'dark' themes.
    */
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => (prev === THEMES.DARK ? THEMES.LIGHT : THEMES.DARK));
   }, [setTheme]);
 
   /**

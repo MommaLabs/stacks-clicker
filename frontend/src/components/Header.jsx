@@ -6,13 +6,14 @@ import AddressBadge from './common/AddressBadge';
 import Tooltip from './common/Tooltip';
 import { useWallet } from '../context/WalletContext';
 import { useI18n } from '../context/I18nContext';
+import { THEMES } from '../utils/constants';
 
 /**
  * Main application header component.
  * Manages the logo, language selector, theme toggle, and wallet connection state.
  *
  * @param {Object} props - Component props.
- * @param {string} props.theme - Current theme ('dark' or 'light').
+ * @param {string} props.theme - Current theme.
  * @param {Function} props.toggleTheme - Function to toggle between themes.
  */
 export default function Header({ theme, toggleTheme }) {
@@ -50,9 +51,9 @@ export default function Header({ theme, toggleTheme }) {
           title="Stacks Clicker V2 Logo"
         >
           <div className="header-left">
-          <NetworkLogo />
-          <h1 className="header-title" aria-label="Stacks Clicker Version 2 Dashboard">Stacks Clicker V2</h1>
-        </div>
+            <NetworkLogo />
+            <h1 className="header-title" aria-label="Stacks Clicker Version 2 Dashboard">Stacks Clicker V2</h1>
+          </div>
         </div>
 
         <div className="wallet-section" role="group" aria-label="Wallet Connection Utilities">
@@ -66,16 +67,16 @@ export default function Header({ theme, toggleTheme }) {
             <option value="es">ES</option>
             <option value="fr">FR</option>
           </select>
-          <Tooltip content={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+          <Tooltip content={`Switch to ${theme === THEMES.DARK ? THEMES.LIGHT : THEMES.DARK} mode`}>
             <button
               type="button"
               className="theme-toggle"
               onClick={toggleTheme}
-              aria-label={`Toggle to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-              aria-pressed={theme === 'dark'}
+              aria-label={`Toggle to ${theme === THEMES.DARK ? THEMES.LIGHT : THEMES.DARK} theme`}
+              aria-pressed={theme === THEMES.DARK}
               title="Toggle application display theme"
             >
-              {theme === 'dark' ? '☀️' : '🌙'}
+              {theme === THEMES.DARK ? '☀️' : '🌙'}
             </button>
           </Tooltip>
 
@@ -109,6 +110,6 @@ export default function Header({ theme, toggleTheme }) {
 }
 
 Header.propTypes = {
-  theme: PropTypes.oneOf(['dark', 'light']).isRequired,
+  theme: PropTypes.oneOf(Object.values(THEMES)).isRequired,
   toggleTheme: PropTypes.func.isRequired,
 };
