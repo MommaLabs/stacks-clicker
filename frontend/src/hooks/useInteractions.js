@@ -3,6 +3,8 @@ import { useClicker } from './useClicker';
 import { useTipJar } from './useTipJar';
 import { useQuickPoll } from './useQuickPoll';
 
+const HAPTIC_FEEDBACK_DURATION_MS = 40;
+
 /**
  * Collector hook that unifies all smart contract interaction hooks into a single interface.
  * Centralizes the onTxSubmit logic and provides a stable, memoized API for the main application grid.
@@ -23,9 +25,9 @@ export function useInteractions({ onTxSubmit }) {
   const handleTxSubmit = useCallback((action, txId) => {
     // Trigger short haptic pulse (40ms) if supported
     if (typeof window !== 'undefined' && 'vibrate' in navigator) {
-      navigator.vibrate(40);
+      navigator.vibrate(HAPTIC_FEEDBACK_DURATION_MS);
     }
-    
+
     // Continue with original submission callback
     onTxSubmit?.(action, txId);
   }, [onTxSubmit]);
