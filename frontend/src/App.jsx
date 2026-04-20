@@ -71,6 +71,9 @@ export default function App() {
    * @param {string} [status='success'] - Current lifecycle state of the transaction
    * @returns {Object} The formatted transaction object
    */
+  const CELEBRATION_DURATION_MS = 3000;
+  const INTERACTION_MILESTONES = [10, 50, 100, 500];
+
   const addTxToLog = useCallback(
     (action, txId, status = 'success') => {
       const submittedAt = new Date();
@@ -142,9 +145,8 @@ export default function App() {
    * Scales visual feedback (particles) during significant achievements.
    */
   useEffect(() => {
-    const milestones = [10, 50, 100, 500];
     const total = stats.clicks + stats.tips + stats.votes;
-    if (milestones.includes(total) && total > 0) {
+    if (INTERACTION_MILESTONES.includes(total) && total > 0) {
       setCelebration(`Level Up: ${total} Interactions!`);
       setParticleTrigger((prev) => prev + 5); // Execute a massive burst
       window.clearTimeout(celebrationTimeoutRef.current);
