@@ -2,6 +2,11 @@ import React, { memo } from 'react';
 import PropTypes from 'prop-types';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const PARTICLE_COUNT = 8;
+const BASE_DISTANCE = 40;
+const RANDOM_DISTANCE_OFFSET = 40;
+const ANIMATION_DURATION_S = 0.6;
+
 /**
  * ClickParticle Component - Creates a visual burst effect at the click location.
  * Renders 8 particles that explode outward in a radial pattern with fading opacity.
@@ -13,7 +18,7 @@ import { motion, AnimatePresence } from 'framer-motion';
  * @returns {JSX.Element} The rendered particle burst effect
  */
 const ClickParticle = memo(function ClickParticle({ x, y, onComplete }) {
-    const particles = Array.from({ length: 8 });
+    const particles = Array.from({ length: PARTICLE_COUNT });
 
     return (
         <div
@@ -27,8 +32,8 @@ const ClickParticle = memo(function ClickParticle({ x, y, onComplete }) {
             }}
         >
             {particles.map((_, i) => {
-                const angle = (i * 45) * (Math.PI / 180);
-                const distance = 40 + Math.random() * 40;
+                const angle = (i * (360 / PARTICLE_COUNT)) * (Math.PI / 180);
+                const distance = BASE_DISTANCE + Math.random() * RANDOM_DISTANCE_OFFSET;
                 const targetX = Math.cos(angle) * distance;
                 const targetY = Math.sin(angle) * distance;
 
@@ -42,7 +47,7 @@ const ClickParticle = memo(function ClickParticle({ x, y, onComplete }) {
                             opacity: 0,
                             scale: 0.5
                         }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
+                        transition={{ duration: ANIMATION_DURATION_S, ease: "easeOut" }}
                         onAnimationComplete={i === 0 ? onComplete : undefined}
                         style={{
                             position: 'absolute',
