@@ -23,6 +23,8 @@ const MainGrid = React.lazy(() => import('./components/MainGrid'));
 const PlayerStats = React.lazy(() => import('./components/PlayerStats'));
 const TransactionHistory = React.lazy(() => import('./components/TransactionHistory'));
 
+const CELEBRATION_DURATION_MS = 3000;
+
 /**
  * Main application component for the Stacks Clicker v2.
  * Orchestrates global state, blockchain interactions, theme management, and responsive layout.
@@ -148,7 +150,7 @@ export default function App() {
       setCelebration(`Level Up: ${total} Interactions!`);
       setParticleTrigger((prev) => prev + 5); // Execute a massive burst
       window.clearTimeout(celebrationTimeoutRef.current);
-      celebrationTimeoutRef.current = window.setTimeout(() => setCelebration(null), 3000);
+      celebrationTimeoutRef.current = window.setTimeout(() => setCelebration(null), CELEBRATION_DURATION_MS);
     }
 
     return () => window.clearTimeout(celebrationTimeoutRef.current);
