@@ -1,5 +1,11 @@
 import React, { memo } from 'react';
 
+const SOCIAL_LINKS = {
+  TWITTER: 'https://twitter.com/stacks',
+  DISCORD: 'https://discord.gg/stacks',
+  GITHUB: 'https://github.com/stacks-network',
+};
+
 /**
  * Standard application footer component.
  * Displays copyright information, version number, and social media links.
@@ -32,7 +38,7 @@ const Footer = memo(function Footer() {
           <ul className="social-links-list">
             <li>
               <a
-                href="https://twitter.com/stacks"
+                href={SOCIAL_LINKS.TWITTER}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
@@ -44,7 +50,7 @@ const Footer = memo(function Footer() {
             </li>
             <li>
               <a
-                href="https://discord.gg/stacks"
+                href={SOCIAL_LINKS.DISCORD}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
@@ -56,7 +62,7 @@ const Footer = memo(function Footer() {
             </li>
             <li>
               <a
-                href="https://github.com/stacks-network"
+                href={SOCIAL_LINKS.GITHUB}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
