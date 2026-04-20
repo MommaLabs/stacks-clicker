@@ -4,6 +4,7 @@ import { callContract } from '../utils/walletconnect';
 
 // Contract deployer address
 const DEPLOYER = 'SP5K2RHMSBH4PAP4PGX77MCVNK1ZEED07CWX9TJT';
+const FEE_DISPLAY_TEXT = 'Fee: 0.0001 STX per action';
 
 /**
  * Clicker Game Component
@@ -135,7 +136,7 @@ export default function ClickerGame({ onTxSubmit }) {
         </button>
       </div>
 
-      <p className="game-fee">Fee: 0.0001 STX per action</p>
+      <p className="game-fee">{FEE_DISPLAY_TEXT}</p>
     </div>
   );
 }
