@@ -7,6 +7,8 @@ import Tooltip from './common/Tooltip';
 import { useWallet } from '../context/WalletContext';
 import { useI18n } from '../context/I18nContext';
 
+const SCROLL_THRESHOLD_PX = 12;
+
 /**
  * Main application header component.
  * Manages the logo, language selector, theme toggle, and wallet connection state.
@@ -22,7 +24,7 @@ export default function Header({ theme, toggleTheme }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
+      setIsScrolled(window.scrollY > SCROLL_THRESHOLD_PX);
     };
 
     handleScroll();
@@ -50,9 +52,9 @@ export default function Header({ theme, toggleTheme }) {
           title="Stacks Clicker V2 Logo"
         >
           <div className="header-left">
-          <NetworkLogo />
-          <h1 className="header-title" aria-label="Stacks Clicker Version 2 Dashboard">Stacks Clicker V2</h1>
-        </div>
+            <NetworkLogo />
+            <h1 className="header-title" aria-label="Stacks Clicker Version 2 Dashboard">Stacks Clicker V2</h1>
+          </div>
         </div>
 
         <div className="wallet-section" role="group" aria-label="Wallet Connection Utilities">
